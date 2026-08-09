@@ -37,6 +37,14 @@ int _printf(const char *format, ...)
 				count += print_int(args);
 			else if (*ptr == 'b')
                                 count += print_binary(args);
+			else if (*ptr == 'u')
+                                count += print_unsigned(args);
+                        else if (*ptr == 'o')
+                                count += print_octal(args);
+                        else if (*ptr == 'x')
+                                count += print_hex_lower(args);
+                        else if (*ptr == 'X')
+                                count += print_hex_upper(args);
 			else if (*ptr == '%')
 				count += _putchar('%');
 			else
