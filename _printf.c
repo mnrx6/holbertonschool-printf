@@ -1,0 +1,54 @@
+#include "main.h"
+/**
+ * _printf - Prints output according to a format
+ * @format: format string
+ *
+ * Return: Number of characters printed, or -1 on failure
+ */
+int _printf(const char *format, ...)
+{
+	va_list args;
+	int count = 0;
+	const char *ptr;
+
+	if (format == NULL)
+		return (-1);
+
+	ptr = format;
+	va_start(args, format);
+
+	while (*ptr != '\0')
+	{
+		if (*ptr == '%')
+		{
+			ptr++;
+
+			if (*ptr == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+
+			if (*ptr == 'c')
+				count += print_char(args);
+
+			if (*ptr == 's')
+				count += print_string(args);
+
+			if (*ptr == 'i' || *ptr == 'd')
+				count += print_int(args);
+
+			if (*ptr == '%')
+				count += _putchar(*ptr);
+		}
+		else
+		{
+			count += _putchar(*ptr);
+		}
+
+		ptr++;
+	}
+
+	va_end(args);
+	return (count);
+}
