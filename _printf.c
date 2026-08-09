@@ -35,6 +35,8 @@ int _printf(const char *format, ...)
 				count += print_string(args);
 			else if (*ptr == 'i' || *ptr == 'd')
 				count += print_int(args);
+			else if (*ptr == 'b')
+                                count += print_binary(args);
 			else if (*ptr == '%')
 				count += _putchar('%');
 			else

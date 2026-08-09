@@ -13,5 +13,7 @@ int _putchar(char c);
 int print_char(va_list args);
 int print_string(va_list args);
 int print_int(va_list args);
+int print_number_base(unsigned long n, unsigned int base, int uppercase);
+int print_binary(va_list args);
 
 #endif
