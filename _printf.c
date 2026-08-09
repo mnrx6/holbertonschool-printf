@@ -31,15 +31,17 @@ int _printf(const char *format, ...)
 
 			if (*ptr == 'c')
 				count += print_char(args);
-
-			if (*ptr == 's')
+			else if (*ptr == 's')
 				count += print_string(args);
-
-			if (*ptr == 'i' || *ptr == 'd')
+			else if (*ptr == 'i' || *ptr == 'd')
 				count += print_int(args);
-
-			if (*ptr == '%')
+			else if (*ptr == '%')
+				count += _putchar('%');
+			else
+			{
+				count += _putchar('%');
 				count += _putchar(*ptr);
+			}
 		}
 		else
 		{
